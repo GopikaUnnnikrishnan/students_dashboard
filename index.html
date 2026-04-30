@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Hub Dashboard</title>
+
+<style>
+:root {
+    --bg: #f4f6f9;
+    --text: #2c3e50;
+    --card: #ffffff;
+    --accent: #1abc9c;
+    --sidebar: #2c3e50;
+    --sidebar-text: #ffffff;
+}
+
+/* Dark Mode Variables */
+#darkToggle:checked ~ .main-wrapper {
+    --bg: #121212;
+    --text: #ecf0f1;
+    --card: #1e1e1e;
+    --accent: #00d1b2;
+    --sidebar: #1a1a1a;
+    --sidebar-text: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Toggle Button */
+.toggle-container {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+}
+
+.toggle-container label {
+    cursor: pointer;
+    background: var(--accent);
+    padding: 8px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+}
+
+/* Layout */
+.main-wrapper {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.sidebar ul li:hover {
+    color: var(--accent);
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Cards */
+.card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table td, table th {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+table th {
+    background: var(--accent);
+    color: white;
+}
+
+/* Progress */
+.progress {
+    background: #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 10px;
+    background: var(--accent);
+}
+
+/* Announcement */
+.announcement {
+    background: #ffeaa7;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+/* Quote */
+.quote {
+    font-style: italic;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Toggle -->
+<div class="toggle-container">
+    <input type="checkbox" id="darkToggle" hidden>
+    <label for="darkToggle">🌙 Dark Mode</label>
+</div>
+
+<div class="main-wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Student Hub</h2>
+        <ul>
+            <li>Dashboard</li>
+            <li>Schedule</li>
+            <li>Tasks</li>
+            <li>Notes</li>
+            <li>Goals</li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <h1>Welcome, Student 👋</h1>
+        <p>Stay organized and productive!</p>
+
+        <div class="container">
+
+            <div class="card">
+                <h3>📅 Schedule</h3>
+                <table>
+                    <tr><th>Time</th><th>Subject</th></tr>
+                    <tr><td>9 AM</td><td>Math</td></tr>
+                    <tr><td>11 AM</td><td>ML</td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>✅ To-Do</h3>
+                <p><input type="checkbox"> Assignment</p>
+                <p><input type="checkbox"> Study</p>
+            </div>
+
+            <div class="card">
+                <h3>🎯 Goals</h3>
+                <div class="progress">
+                    <div class="progress-bar" style="width:70%"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔔 Announcements</h3>
+                <div class="announcement">Exam next week</div>
+            </div>
+
+            <div class="card">
+                <h3>💬 Quote</h3>
+                <p class="quote">Stay consistent and keep going!</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
